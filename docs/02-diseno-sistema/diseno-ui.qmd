@@ -1,0 +1,14 @@
+---
+title: "Diseño de interfaz"
+---
+
+Archivos de figma:
+
+- [wireframes] (https://www.figma.com/design/iETBXauD6tRIdcTY2MXDEp/Chaos---Wireframesv0.1?node-id=0-1&t=deX4W6yecc4M8ntv-1)
+
+## Wireframes
+
+![Login](img/wireframes/login.png)
+![Perfil](img/wireframes/perfil.png)
+![Biblioteca](img/wireframes/biblioteca-steam.png)
+![Busqueda de compañeros](img/wireframes/busqueda-companeros.png)
