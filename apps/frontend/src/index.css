@@ -79,3 +79,189 @@ body {
   font-family: var(--font-body);
   overflow-x: hidden;
 }
+
+.chamfer-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+  user-select: none;
+
+  &.variant-primary {
+    background-color: var(--blue-400);
+    color: var(--neutral-200);
+    clip-path: polygon(
+      16px 0%,
+      calc(100% - 16px) 0%,
+      100% 9px,
+      100% calc(100% - 9px),
+      calc(100% - 16px) 100%,
+      16px 100%,
+      0% calc(100% - 9px),
+      0% 9px
+    );
+
+    &:hover:not(:disabled) {
+      background-color: var(--blue-500);
+      transform: translateY(-1px);
+    }
+
+    &:active:not(:disabled) {
+      background-color: var(--blue-600);
+      transform: translateY(0);
+    }
+  }
+
+  &.variant-secondary {
+    background-color: var(--neutral-500); 
+    padding: 1px;
+    clip-path: polygon(
+      16px 0%,
+      calc(100% - 16px) 0%,
+      100% 50%,
+      calc(100% - 16px) 100%,
+      16px 100%,
+      0% 50%
+    );
+
+    & > .btn-inner {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      height: 100%;
+      padding: 0 20px;
+      background-color: var(--neutral-300); 
+      color: var(--purple-600);
+      clip-path: polygon(
+        15.5px 0%,
+        calc(100% - 15.5px) 0%,
+        100% 50%,
+        calc(100% - 15.5px) 100%,
+        15.5px 100%,
+        0% 50%
+      );
+      transition: all 0.2s ease;
+    }
+  }
+
+  &.variant-outline {
+    background-color: var(--neutral-500);
+    padding: 1px;
+    clip-path: polygon(
+      12px 0%,
+      calc(100% - 12px) 0%,
+      100% 8px,
+      100% calc(100% - 8px),
+      calc(100% - 12px) 100%,
+      12px 100%,
+      0% calc(100% - 8px),
+      0% 8px
+    );
+
+    & > .btn-inner {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      height: 100%;
+      padding: 0 16px; 
+      background-color: var(--neutral-300);
+      color: var(--purple-600);
+      clip-path: polygon(
+        11px 0%,
+        calc(100% - 11px) 0%,
+        100% 7px,
+        100% calc(100% - 7px),
+        calc(100% - 11px) 100%,
+        11px 100%,
+        0% calc(100% - 7px),
+        0% 7px
+      );
+      transition: all 0.2s ease;
+    }
+
+    &:hover:not(:disabled) > .btn-inner {
+      background-color: var(--blue-400);
+      color: var(--neutral-200);
+    }
+  }
+
+  &.variant-steam,
+  &.variant-dark {
+    background-color: var(--darkblue-600);
+    padding: 1.5px;
+    clip-path: polygon(
+      20px 0%,
+      calc(100% - 20px) 0%,
+      100% 9px,
+      100% calc(100% - 9px),
+      calc(100% - 20px) 100%,
+      20px 100%,
+      0% calc(100% - 9px),
+      0% 9px
+    );
+
+    & > .btn-inner {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      height: 100%;
+      padding: 0 24px;
+      background-color: var(--darkblue-500);
+      color: var(--neutral-200);
+      clip-path: polygon(
+        19px 0%,
+        calc(100% - 19px) 0%,
+        100% 8.5px,
+        100% calc(100% - 8.5px),
+        calc(100% - 19px) 100%,
+        19px 100%,
+        0% calc(100% - 8.5px),
+        0% 8.5px
+      );
+      transition: background-color 0.2s ease;
+    }
+
+    &:hover:not(:disabled) > .btn-inner {
+      background-color: var(--darkblue-400);
+    }
+
+    &:active:not(:disabled) > .btn-inner {
+      background-color: var(--darkblue-600);
+    }
+  }
+
+  &.variant-loading {
+    background-color: var(--blue-500);
+    color: var(--neutral-200);
+    cursor: wait;
+    opacity: 0.9;
+    clip-path: polygon(
+      16px 0%,
+      calc(100% - 16px) 0%,
+      100% 9px,
+      100% calc(100% - 9px),
+      calc(100% - 16px) 100%,
+      16px 100%,
+      0% calc(100% - 9px),
+      0% 9px
+    );
+  }
+
+  &:disabled:not(.variant-loading) {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
