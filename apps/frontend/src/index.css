@@ -392,3 +392,22 @@ body {
     }
   }
 } 
+
+.alert-modal-stripe {
+  clip-path: polygon(54px 0, 100% 0, calc(100% - 54px) 100%, 0 100%);
+}
+
+.alert-modal-corner {
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.alert-modal-body {
+  clip-path: polygon(
+    54px 0,
+    calc(100% - 48px) 0,
+    100% 48px,
+    100% calc(100% - 48px),
+    calc(100% - 48px) 100%,
+    0 100%
+  );
+}
