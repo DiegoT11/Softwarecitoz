@@ -422,6 +422,17 @@ body {
   }
 } 
 
+.player-card-chamfer {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 28px) 0,
+    100% 28px,
+    100% 100%,
+    28px 100%,
+    0 calc(100% - 28px)
+  );
+}
+
 .alert-modal-stripe {
   clip-path: polygon(54px 0, 100% 0, calc(100% - 54px) 100%, 0 100%);
 }
