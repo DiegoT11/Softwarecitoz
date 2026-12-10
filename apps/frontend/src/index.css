@@ -451,3 +451,60 @@ body {
     0 100%
   );
 }
+
+filter-tab-chamfer {
+  background-color: var(--magenta-600);
+  clip-path: polygon(
+    0 0,
+    calc(100% - 26px) 0,
+    100% 100%,
+    0 100%
+  );
+}
+
+.filter-body-chamfer {
+  background-color: var(--neutral-200);
+  clip-path: polygon(
+    16px 0,
+    100% 0, 
+    100% 100%, 
+    0 100%, 
+    0 16px);
+}
+
+.custom-range-slider {
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: var(--neutral-500);
+  border-radius: 2px;
+  outline: none;
+
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    background: var(--purple-400);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+
+    &:hover {
+      transform: scale(1.15);
+    }
+  }
+
+  &::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    background: var(--purple-400);
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+
+    &:hover {
+      transform: scale(1.15);
+    }
+  }
+}
