@@ -15,6 +15,7 @@
 - [Frontend](Diseno-Frontend)
 - [Backend](Diseno-Backend)
 - [Base de datos](Diseno-Base-de-datos)
+- [Diseño deInterfaz](Diseno-Interfaz)
 
 ### Detalles de implementación
 

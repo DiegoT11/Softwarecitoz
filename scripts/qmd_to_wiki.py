@@ -44,6 +44,7 @@ WIKI_STRUCTURE: list[tuple[str, list[tuple[str, str]]]] = [
         ("02-diseno-sistema/frontend.qmd", "Diseno-Frontend"),
         ("02-diseno-sistema/backend.qmd", "Diseno-Backend"),
         ("02-diseno-sistema/base-de-datos.qmd", "Diseno-Base-de-datos"),
+        ("02-diseno-sistema/diseno-ui.qmd", "Diseno-Interfaz"),
     ]),
     ("Detalles de implementación", [
         ("03-implementacion/index.qmd", "Implementacion"),
@@ -96,6 +97,7 @@ SIDEBAR_LABELS: dict[str, str] = {
     "Diseno-Frontend": "Frontend",
     "Diseno-Backend": "Backend",
     "Diseno-Base-de-datos": "Base de datos",
+    "Diseno-Interfaz": "Diseño deInterfaz",
     "Implementacion": "Visión general",
     "Implementacion-API-Autenticacion": "API — Autenticación",
     "Implementacion-API-Endpoints": "API — Endpoints",
