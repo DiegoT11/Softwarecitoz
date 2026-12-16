@@ -452,7 +452,7 @@ body {
   );
 }
 
-filter-tab-chamfer {
+.filter-tab-chamfer {
   background-color: var(--magenta-600);
   clip-path: polygon(
     0 0,
