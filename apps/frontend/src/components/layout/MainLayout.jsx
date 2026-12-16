@@ -60,7 +60,7 @@ export default function MainLayout({ children }) {
   }
 
   return (
-    <div className="relative w-full min-h-screen bg-(--blue-100) text-(--purple-600) flex flex-col">
+    <div className="relative w-full min-h-screen bg-(--lavender-400) text-(--purple-600) flex flex-col">
       {/* Navbar */}
       <header ref={userMenuRef} className="sticky top-0 z-50 w-full">
         <div className="hud-navbar-wrapper">
