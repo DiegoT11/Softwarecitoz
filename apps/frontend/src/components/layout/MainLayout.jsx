@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { NavLink, useNavigate, useLocation } from 'react-router-dom'
-import { Bell, ChevronDown, LogOut } from 'lucide-react'
+import { Bell, ChevronDown, Hexagon, LogOut, User } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
 import chaosLogo from '../../assets/chaos-logo.svg'
 
@@ -145,12 +145,14 @@ export default function MainLayout({ children }) {
               >
                 {/* Avatar */}
                 <div className="relative w-8 h-8 flex items-center justify-center" aria-hidden="true">
-                  <svg className="w-8 h-8 text-(--purple-400)" viewBox="0 0 32 32" fill="currentColor">
-                    <polygon points="16,2 29,9 29,23 16,30 3,23 3,9" />
-                  </svg>
-                  <svg className="w-4 h-4 text-white absolute" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
-                  </svg>
+                  <Hexagon
+                    className="w-8 h-8 text-(--purple-400) fill-(--purple-400) rotate-90"
+                    strokeWidth={1.5}
+                  />
+                  <User
+                    className="w-4 h-4 text-white fill-white absolute"
+                    strokeWidth={1.8}
+                  />
                 </div>
 
                 <div className="hidden sm:flex flex-col text-left leading-tight">
