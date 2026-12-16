@@ -611,3 +611,13 @@ filter-tab-chamfer {
     }
   }
 }
+
+.hero-banner-chamfer {
+  background-color: var(--purple-200);
+  clip-path: polygon(
+    16px 0%,
+    calc(100% - 16px) 0%,
+    100% 100%,
+    0% 100%
+  );
+}
