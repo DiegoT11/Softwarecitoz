@@ -72,7 +72,7 @@ export default function Descubrir() {
 
   return (
     <div className="relative w-full min-h-[calc(100vh-4.5rem)] bg-(--lavender-400)">
-      <div className="mx-6 sm:mx-12 lg:mx-20 lg:border-x border-(--neutral-500)">
+      <div className="mx-6 sm:mx-12 lg:mx-20 border-x border-(--neutral-500)">
         {/* Franja superior */}
         <div
           className="w-full h-7 border-b border-(--neutral-500)"
@@ -117,9 +117,9 @@ export default function Descubrir() {
             onReset={reset}
           />
 
-          <section className="col-span-12 lg:col-span-9 lg:pt-6 lg:pl-6">
+          <section className="col-span-12 lg:col-span-9">
             {/* Cabecera de resultados y selector de orden */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-(--neutral-500)">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-6 pt-6 pb-4 border-b border-(--neutral-500)">
               <h2 className="font-heading text-lg sm:text-xl text-(--purple-600)">
                 Perfiles sugeridos
               </h2>
@@ -147,11 +147,11 @@ export default function Descubrir() {
 
             {/* Cuadrícula de tarjetas */}
             {results.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 border-l border-(--neutral-500)">
+              <div className="grid grid-cols-1 md:grid-cols-2">
                 {results.map((player) => (
                   <div
                     key={player.id}
-                    className="border-r border-b border-(--neutral-500) p-5 bg-(--lavender-400)"
+                    className="border-b md:odd:border-r border-(--neutral-500) p-5 bg-(--lavender-400)"
                   >
                     <PlayerCard
                       player={player}
@@ -161,13 +161,15 @@ export default function Descubrir() {
                 ))}
                 {results.length % 2 !== 0 && (
                   <div
-                    className="hidden md:block border-r border-b border-(--neutral-500) bg-(--lavender-400)"
+                    className="hidden md:block border-b border-(--neutral-500) bg-(--lavender-400)"
                     aria-hidden="true"
                   />
                 )}
               </div>
             ) : (
-              <EmptyResults onReset={reset} />
+              <div className="p-6">
+                <EmptyResults onReset={reset} />
+              </div>
             )}
           </section>
         </div>
@@ -217,7 +219,7 @@ function Stat({ value, label, accent = false }) {
  */
 function EmptyResults({ onReset }) {
   return (
-    <div className="bg-white p-12 text-center mt-4">
+    <div className="bg-white p-12 text-center border border-(--neutral-500)">
       <div
         className="w-12 h-12 mx-auto mb-3 rounded-full bg-(--neutral-300) flex items-center justify-center text-(--neutral-600)"
         aria-hidden="true"
