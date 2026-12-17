@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { X } from 'lucide-react'
-import { useApp } from '../context/AppContext'
+import { useApp } from '../hooks/useApp'
 import InfoCard from '../components/ui/InfoCard'
 import AlertModal from '../components/ui/AlertModal'
 

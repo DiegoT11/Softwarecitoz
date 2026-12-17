@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { NavLink, useNavigate, useLocation } from 'react-router-dom'
 import { Bell, ChevronDown, Hexagon, LogOut, User } from 'lucide-react'
-import { useApp } from '../../context/AppContext'
+import { useApp } from '../../hooks/useApp'
 import chaosLogo from '../../assets/chaos-logo.svg'
 
 /**

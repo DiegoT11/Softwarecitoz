@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
-import { AppProvider } from './context/AppContext'
+import { AppProvider } from './context/AppProvider'
 import AuthLayout from './components/layout/AuthLayout'
 import MainLayout from './components/layout/MainLayout'
 import SignIn from './pages/SignIn'

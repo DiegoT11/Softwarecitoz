@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
-import { useApp } from '../context/AppContext'
+import { useApp } from '../hooks/useApp'
 import Input from '../components/ui/Input'
 import ChamferButton from '../components/ui/ChamferButton'
 

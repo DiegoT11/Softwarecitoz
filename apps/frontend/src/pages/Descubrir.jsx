@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ChevronDown, Search } from 'lucide-react'
-import { useApp } from '../context/AppContext'
+import { useApp } from '../hooks/useApp'
 import { usePlayerFilters } from '../hooks/usePlayerFilters'
 import { PLAYERS } from '../mocks/players'
 import PlayerCard from '../components/ui/PlayerCard'

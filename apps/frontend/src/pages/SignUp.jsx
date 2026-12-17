@@ -1,6 +1,6 @@
 import { useState, useId } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { useApp } from '../context/AppContext'
+import { useApp } from '../hooks/useApp'
 import Input from '../components/ui/Input'
 import ChamferButton from '../components/ui/ChamferButton'
 import PasswordChecklist from '../components/ui/PasswordChecklist'
