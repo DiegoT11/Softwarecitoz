@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Hexagon, User } from 'lucide-react'
 import ChamferButton from './ChamferButton'
 
 /**
@@ -53,19 +54,14 @@ export default function PlayerCard({ player, onViewProfile }) {
               className="relative w-12 h-12 flex items-center justify-center shrink-0"
               aria-hidden="true"
             >
-              <svg viewBox="0 0 48 48" className="w-12 h-12">
-                <polygon
-                  points="24,2 44,13 44,35 24,46 4,35 4,13"
-                  fill="none"
-                  stroke="var(--neutral-600)"
-                  strokeWidth="1.5"
-                />
-                <circle cx="24" cy="19" r="5" fill="var(--neutral-600)" />
-                <path
-                  d="M14 35c0-5.5 4.5-9 10-9s10 3.5 10 9"
-                  fill="var(--neutral-600)"
-                />
-              </svg>
+              <Hexagon
+                className="w-12 h-12 text-(--neutral-600) rotate-90"
+                strokeWidth={1.2}
+              />
+              <User
+                className="w-5 h-5 text-(--neutral-600) fill-(--neutral-600) absolute"
+                strokeWidth={1.8}
+              />
             </div>
 
             <div>
