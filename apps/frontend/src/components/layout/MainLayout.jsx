@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { NavLink, useNavigate, useLocation } from 'react-router-dom'
 import { Bell, ChevronDown, Hexagon, LogOut, User } from 'lucide-react'
-import { useApp } from '../../hooks/useApp'
+import { useAuth } from '../../hooks/useAuth'
 import chaosLogo from '../../assets/chaos-logo.svg'
 
 /**
@@ -18,7 +18,7 @@ import chaosLogo from '../../assets/chaos-logo.svg'
  * @returns {import('react').JSX.Element}
  */
 export default function MainLayout({ children }) {
-  const { user, logout } = useApp()
+  const { user, logout } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false)

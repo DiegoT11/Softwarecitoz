@@ -1,63 +1,66 @@
-import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
-import { useApp } from '../hooks/useApp'
+import { useAuth } from '../hooks/useAuth'
+import { useForm } from '../hooks/useForm'
 import Input from '../components/ui/Input'
 import ChamferButton from '../components/ui/ChamferButton'
+import { isValidEmail } from '../utils/validators'
+
+const INITIAL_VALUES = {
+  email: '',
+  password: '',
+}
+
+/**
+ * Validaciones locales del inicio de sesión.
+ * MOCK: se mantienen hasta integrar la autenticación con el backend.
+ */
+function validateSignIn(values) {
+  const errors = {}
+
+  if (
+    !values.email.trim() ||
+    values.email.trim() === 'ejemplo@gmail.com' ||
+    !isValidEmail(values.email)
+  ) {
+    errors.email = 'Correo o contraseña incorrectos'
+  }
+
+  if (!values.password.trim() || values.password.length < 6) {
+    errors.password = 'Correo o contraseña incorrectos'
+  }
+
+  return errors
+}
 
 /**
  * Pantalla de inicio de sesión con correo y contraseña.
- * Tras validar las credenciales, inicia sesión en el contexto y navega a `/steam-link`.
- *
- * @example
- * <Route path="/signin" element={<SignIn />} />
  *
  * @returns {import('react').JSX.Element}
  */
 export default function SignIn() {
   const navigate = useNavigate()
-  const { login } = useApp()
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [hasError, setHasError] = useState(false)
+  const { login, error } = useAuth()
+
+  const {
+    values,
+    errors,
+    handleChange,
+    handleSubmit,
+  } = useForm(INITIAL_VALUES, validateSignIn)
 
   /**
-   * Valida las credenciales y, si son válidas, inicia sesión.
-   * MOCK: la validación es local hasta integrar la autenticación con el backend.
-   *
-   * @param {import('react').SubmitEvent<HTMLFormElement>} e
+   * Inicia sesión si las validaciones son correctas.
    */
-  const handleSubmit = (e) => {
-    e.preventDefault()
+  const onSubmit = async ({ email, password }) => {
+    const success = await login({ email, password })
 
-    const isSimulatedInvalid =
-      !email.trim() ||
-      !password.trim() ||
-      email === 'ejemplo@gmail.com' ||
-      !email.includes('@') ||
-      password.length < 6
+    if (!success) return
 
-    if (isSimulatedInvalid) {
-      setHasError(true)
-      return
-    }
-
-    setHasError(false)
-    login(email)
     navigate('/steam-link')
   }
 
-  /** Actualiza el correo y limpia el error de credenciales. */
-  const handleEmailChange = (e) => {
-    setEmail(e.target.value)
-    if (hasError) setHasError(false)
-  }
-
-  /** Actualiza la contraseña y limpia el error de credenciales. */
-  const handlePasswordChange = (e) => {
-    setPassword(e.target.value)
-    if (hasError) setHasError(false)
-  }
+  const hasError = Boolean(errors.email || errors.password || error)
 
   return (
     <div className="w-full">
@@ -72,16 +75,24 @@ export default function SignIn() {
       </div>
 
       {/* Formulario de acceso */}
-      <form onSubmit={handleSubmit} noValidate className="space-y-6">
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        noValidate
+        className="space-y-6"
+      >
         <Input
           id="signin-email"
           label="Correo electrónico"
           type="email"
-          value={email}
-          onChange={handleEmailChange}
+          value={values.email}
+          onChange={(e) => handleChange('email', e.target.value)}
           placeholder="tu@correo.com"
           status={hasError ? 'error' : 'default'}
-          message={hasError ? 'Correo o contraseña incorrectos' : ''}
+          message={
+            hasError
+              ? errors.email || errors.password || error || 'Correo o contraseña incorrectos'
+              : ''
+          }
           autoComplete="email"
           required
         />
@@ -90,8 +101,8 @@ export default function SignIn() {
           id="signin-password"
           label="Contraseña"
           type="password"
-          value={password}
-          onChange={handlePasswordChange}
+          value={values.password}
+          onChange={(e) => handleChange('password', e.target.value)}
           placeholder="••••••••••••"
           status={hasError ? 'error' : 'default'}
           autoComplete="current-password"
@@ -113,7 +124,11 @@ export default function SignIn() {
           className="inline-flex items-center gap-1.5 text-(--purple-600) font-medium hover:text-(--blue-400) transition-colors"
         >
           Crear una cuenta
-          <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
+          <ArrowUpRight
+            className="w-3.5 h-3.5"
+            strokeWidth={2}
+            aria-hidden="true"
+          />
         </Link>
       </div>
     </div>

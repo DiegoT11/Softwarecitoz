@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { X } from 'lucide-react'
-import { useApp } from '../hooks/useApp'
+import { useSteamSync } from '../hooks/useSteamSync'
 import InfoCard from '../components/ui/InfoCard'
 import AlertModal from '../components/ui/AlertModal'
 
@@ -65,11 +65,14 @@ const STEAM_ALERTS = {
  */
 export default function SteamLink() {
   const navigate = useNavigate()
-  const { linkSteam } = useApp()
-  const [isLinked, setIsLinked] = useState(false)
-  const [isLoading, setIsLoading] = useState(false)
+
+  const {
+    isLinked,
+    isLoading,
+    startSteamLink,
+  } = useSteamSync()
+
   const [modalState, setModalState] = useState(null)
-  const [attemptCount, setAttemptCount] = useState(0)
   const [toastMessage, setToastMessage] = useState('')
   const timersRef = useRef([])
 
@@ -87,33 +90,30 @@ export default function SteamLink() {
    * TODO: Reemplazar los temporizadores y `attemptCount` por la redirección real a Steam
    * y el manejo de respuesta/callback del backend.
    */
-  const handleLinkSteam = () => {
-    setIsLoading(true)
 
-    // MOCK: Temporizador de prueba para simular la latencia de respuesta de Steam
-    const authTimer = setTimeout(() => {
-      setIsLoading(false)
-      if (attemptCount === 0) {
-        setModalState('warning')
-        setAttemptCount(1)
-      } else if (attemptCount === 1) {
-        setModalState('error')
-        setAttemptCount(2)
-      } else {
-        setIsLinked(true)
-        linkSteam()
-        setToastMessage('¡Cuenta de Steam vinculada exitosamente con Chaos!')
+  /**
+ * Inicia el flujo de vinculación simulado.
+ * El hook controla los intentos y el estado de carga.
+ */
+const handleLinkSteam = async () => {
+  const result = await startSteamLink()
 
-        // MOCK: Temporizador de prueba para visualizar el toast antes de redirigir
-        const navTimer = setTimeout(() => {
-          navigate('/descubrir')
-        }, 1500)
-        timersRef.current.push(navTimer)
-      }
-    }, 1200)
-
-    timersRef.current.push(authTimer)
+  if (result === 'warning' || result === 'error') {
+    setModalState(result)
+    return
   }
+
+  if (result === 'success') {
+    setToastMessage('¡Cuenta de Steam vinculada exitosamente con Chaos!')
+
+    // Permite visualizar la notificación antes de redirigir.
+    const navTimer = setTimeout(() => {
+      navigate('/descubrir')
+    }, 1500)
+
+    timersRef.current.push(navTimer)
+  }
+}
 
   /** Cierra la alerta y reintenta la vinculación. */
   const handleRetryFromModal = () => {

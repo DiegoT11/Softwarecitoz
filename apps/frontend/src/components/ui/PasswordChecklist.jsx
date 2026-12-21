@@ -1,4 +1,5 @@
 import { Check } from 'lucide-react'
+import { checkPasswordRules } from '../../utils/passwordValidation'
 
 /**
  * Lista de requisitos de contraseña:
@@ -19,28 +20,30 @@ import { Check } from 'lucide-react'
  */
 export default function PasswordChecklist({ password = '', className = '' }) {
   
-  const rules = [
-    {
-      id: 'length',
-      label: 'Mínimo 8 caracteres',
-      valid: password.length >= 8,
-    },
-    {
-      id: 'uppercase',
-      label: 'Una letra mayúscula',
-      valid: /[A-ZÁÉÍÓÚÜÑ]/.test(password),
-    },
-    {
-      id: 'number',
-      label: 'Un número',
-      valid: /[0-9]/.test(password),
-    },
-    {
-      id: 'special',
-      label: 'Un carácter especial',
-      valid: /[^A-Za-z0-9\s]/.test(password),
-    },
-  ]
+const passwordRules = checkPasswordRules(password)
+
+const rules = [
+  {
+    id: 'length',
+    label: 'Mínimo 8 caracteres',
+    valid: passwordRules.minLength,
+  },
+  {
+    id: 'uppercase',
+    label: 'Una letra mayúscula',
+    valid: passwordRules.hasUpperCase,
+  },
+  {
+    id: 'number',
+    label: 'Un número',
+    valid: passwordRules.hasNumber,
+  },
+  {
+    id: 'special',
+    label: 'Un carácter especial',
+    valid: passwordRules.hasSpecialChar,
+  },
+]
 
   const hasTyped = password.length > 0
 

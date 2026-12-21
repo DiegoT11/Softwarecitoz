@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useModal } from '../hooks/useModal'
 import { ChevronDown, Search } from 'lucide-react'
 import { useApp } from '../hooks/useApp'
 import { usePlayerFilters } from '../hooks/usePlayerFilters'
@@ -65,7 +65,11 @@ export default function Descubrir() {
   const { user } = useApp()
   const { draft, updateDraft, apply, reset, sortBy, setSortBy, results } =
     usePlayerFilters(PLAYERS)
-  const [selectedProfile, setSelectedProfile] = useState(null)
+  const {
+  modalData: selectedProfile,
+    openModal,
+    closeModal,
+  } = useModal()
 
   const bestCompatibility =
     PLAYERS.length > 0 ? Math.max(...PLAYERS.map((p) => p.compatibility)) : 0
@@ -155,7 +159,7 @@ export default function Descubrir() {
                   >
                     <PlayerCard
                       player={player}
-                      onViewProfile={setSelectedProfile}
+                      onViewProfile={openModal}
                     />
                   </div>
                 ))}
@@ -178,7 +182,7 @@ export default function Descubrir() {
       {/* Modal de vista previa rápida del jugador */}
       <ProfilePreviewModal
         player={selectedProfile}
-        onClose={() => setSelectedProfile(null)}
+        onClose={closeModal}
       />
     </div>
   )

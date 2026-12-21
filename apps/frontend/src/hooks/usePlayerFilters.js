@@ -3,6 +3,8 @@
  */
 
 import { useMemo, useState } from 'react'
+import { useDebounce } from './useDebounce'
+import { useLocalStorage } from './useLocalStorage'
 
 /** @typedef {import('../mocks/players.js').Player} Player */
 
@@ -93,12 +95,23 @@ function matches(player, f) {
  *   results: Player[]
  * }}
  */
+
 export function usePlayerFilters(players = [], initialFilters = {}) {
   const defaultState = { ...EMPTY_FILTERS, ...initialFilters }
 
-  const [draft, setDraft] = useState(defaultState)
-  const [applied, setApplied] = useState(defaultState)
+  const [draft, setDraft] = useLocalStorage(
+    'chaos_player_filters_draft',
+    defaultState
+  )
+
+  const [applied, setApplied] = useLocalStorage(
+    'chaos_player_filters_applied',
+    defaultState
+  )
+
   const [sortBy, setSortBy] = useState('compatibility')
+
+  const debouncedSchedule = useDebounce(applied.schedule, 300)
 
   const updateDraft = (key, value) =>
     setDraft((prev) => ({ ...prev, [key]: value }))
@@ -111,9 +124,17 @@ export function usePlayerFilters(players = [], initialFilters = {}) {
   }
 
   const results = useMemo(() => {
+    const filtersForSearch = {
+      ...applied,
+      schedule: debouncedSchedule,
+    }
+
     const sorter = SORTERS[sortBy] ?? SORTERS.compatibility
-    return players.filter((p) => matches(p, applied)).sort(sorter)
-  }, [players, applied, sortBy])
+
+    return players
+      .filter((player) => matches(player, filtersForSearch))
+      .sort(sorter)
+  }, [players, applied, debouncedSchedule, sortBy])
 
   return { draft, updateDraft, apply, reset, sortBy, setSortBy, results }
 }
